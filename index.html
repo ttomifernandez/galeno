@@ -52,6 +52,26 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
         
+        /* Foto ampliada de sucursal */
+        .branch-zoom {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-50%) scale(0.94);
+            transform-origin: left center;
+            transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .peer:hover ~ .branch-zoom,
+        .peer:focus-visible ~ .branch-zoom,
+        .branch-zoom:hover,
+        .branch-zoom:focus-within {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(-50%) scale(1);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .branch-zoom { transition: opacity 0.15s ease; transform: translateY(-50%); }
+        }
+
         /* Reveal Animations */
         .reveal {
             opacity: 0;
@@ -146,8 +166,8 @@
     <header class="relative min-h-[100svh] flex flex-col justify-center pt-24 pb-40 overflow-hidden">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Fondo Ortopedia y Rehabilitación" class="w-full h-full object-cover opacity-30">
-            <div class="absolute inset-0 bg-gradient-to-b from-brand-900/80 via-brand-900/90 to-brand-900"></div>
+            <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Fondo Ortopedia y Rehabilitación" class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-b from-brand-900/50 via-brand-900/60 to-brand-900"></div>
         </div>
 
         <div class="relative z-10 max-w-5xl mx-auto px-6 text-center mt-10">
@@ -257,7 +277,7 @@
             <div class="relative reveal delay-200">
                 <!-- Main Image -->
                 <div class="rounded-[3rem] overflow-hidden border-2 border-white/10 relative z-10">
-                    <img src="https://images.unsplash.com/photo-1527613426441-4da20ce2916b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Rehabilitación y Ortopedia" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-700 aspect-square md:aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1767972463825-96eaa9e0766b?auto=format&fit=crop&w=1000&h=800&q=80" alt="Cuello y hombros de una mujer con la zona cervical resaltada" width="1000" height="800" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-700 aspect-square md:aspect-[4/3]">
                 </div>
                 <!-- Decorative Elements -->
                 <div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-accent rounded-full blur-[80px] opacity-40 z-0"></div>
@@ -335,18 +355,17 @@
                 </div>
 
                 <!-- Card 5 -->
-                <div id="alquiler" class="glass-panel p-10 rounded-[2.5rem] border-brand-accent/30 hover:-translate-y-2 transition-transform duration-300 group reveal delay-100 relative overflow-hidden">
-                    <div class="absolute top-0 right-0 bg-brand-accent text-white text-xs font-bold px-4 py-1 rounded-bl-xl">Destacado</div>
+                <div class="glass-panel p-10 rounded-[2.5rem] hover:-translate-y-2 transition-transform duration-300 group reveal delay-100">
                     <i data-lucide="accessibility" class="w-14 h-14 text-brand-accent mb-6 bg-brand-accent/10 p-3 rounded-2xl group-hover:scale-110 transition-transform"></i>
-                    <h3 class="font-display text-2xl font-bold mb-4">Alquiler y Venta</h3>
-                    <p class="text-gray-400 mb-6">Equipamiento pesado para movilidad y recuperación en casa.</p>
+                    <h3 class="font-display text-2xl font-bold mb-4">Movilidad</h3>
+                    <p class="text-gray-400 mb-6">Venta de equipamiento para movilidad y recuperación en casa.</p>
                     <ul class="space-y-3 text-sm text-gray-300 mb-6">
                         <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="text-brand-accent w-4 h-4"></i> Sillas de ruedas</li>
                         <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="text-brand-accent w-4 h-4"></i> Camas ortopédicas</li>
                         <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="text-brand-accent w-4 h-4"></i> Muletas y Andadores (Walker)</li>
                     </ul>
-                    <a href="https://wa.me/5493513528089?text=Hola,%20necesito%20alquilar%20un%20producto." target="_blank" class="inline-block w-full text-center bg-white/5 hover:bg-brand-accent text-white py-3 rounded-xl transition-colors text-sm font-bold">
-                        Alquilar por WhatsApp
+                    <a href="#alquiler" class="inline-flex items-center gap-2 text-brand-accent font-bold text-sm hover:text-white transition-colors">
+                        ¿Preferís alquilar? Ver alquileres <i data-lucide="arrow-down" class="w-4 h-4"></i>
                     </a>
                 </div>
 
@@ -371,6 +390,51 @@
         </div>
     </section>
 
+    <!-- Alquileres -->
+    <section id="alquiler" class="py-24 px-6 scroll-mt-16">
+        <div class="max-w-7xl mx-auto relative overflow-hidden rounded-[3rem] border border-brand-accent/30 bg-gradient-to-br from-brand-accent/20 via-brand-800 to-brand-900 p-8 md:p-14">
+            <div class="absolute -top-20 -right-20 w-72 h-72 bg-brand-accent rounded-full blur-[120px] opacity-20 pointer-events-none"></div>
+            <div class="relative grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <span class="text-brand-accent font-bold uppercase tracking-widest text-sm mb-2 block">Alquileres</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-black mb-6">Alquiler de equipos <span class="text-brand-accent">ortopédicos</span></h2>
+                    <p class="text-gray-300 text-lg mb-8">Equipamiento para movilidad y recuperación en casa, por el tiempo que lo necesites. Consultanos disponibilidad en la sucursal que te quede más cerca.</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="https://wa.me/5493513528089?text=Hola,%20necesito%20alquilar%20un%20producto." target="_blank" class="bg-brand-accent text-white px-8 py-3.5 rounded-full font-bold hover:bg-brand-accentHover transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i> Alquilar por WhatsApp
+                        </a>
+                        <a href="#contacto" onclick="document.getElementById('form_service').value='Alquiler de Equipo'" class="glass-panel text-white px-8 py-3.5 rounded-full font-bold hover:bg-white/10 transition-colors flex items-center justify-center gap-2">
+                            Elegir sucursal <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-brand-900/60 border border-white/10 rounded-3xl p-6 flex items-center gap-4 reveal ">
+                        <i data-lucide="accessibility" class="shrink-0 w-12 h-12 text-brand-accent bg-brand-accent/10 p-2.5 rounded-2xl"></i>
+                        <div>
+                            <h3 class="font-display text-lg font-bold">Sillas de ruedas</h3>
+                            <p class="text-sm text-gray-400">Para traslados y uso diario.</p>
+                        </div>
+                    </div>
+                    <div class="bg-brand-900/60 border border-white/10 rounded-3xl p-6 flex items-center gap-4 reveal delay-100">
+                        <i data-lucide="bed-double" class="shrink-0 w-12 h-12 text-brand-accent bg-brand-accent/10 p-2.5 rounded-2xl"></i>
+                        <div>
+                            <h3 class="font-display text-lg font-bold">Camas ortopédicas</h3>
+                            <p class="text-sm text-gray-400">Para el descanso y el cuidado en casa.</p>
+                        </div>
+                    </div>
+                    <div class="bg-brand-900/60 border border-white/10 rounded-3xl p-6 flex items-center gap-4 reveal delay-200">
+                        <i data-lucide="person-standing" class="shrink-0 w-12 h-12 text-brand-accent bg-brand-accent/10 p-2.5 rounded-2xl"></i>
+                        <div>
+                            <h3 class="font-display text-lg font-bold">Muletas y andadores</h3>
+                            <p class="text-sm text-gray-400">Apoyo para volver a caminar con seguridad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Sucursales / Contact Footer Area -->
     <footer id="sucursales" class="relative bg-brand-800 pt-24 pb-12 rounded-t-[3rem] md:rounded-t-[5rem] mt-10 border-t border-white/10 overflow-hidden">
         <!-- Decoración de fondo -->
@@ -386,8 +450,19 @@
                     
                     <div class="space-y-6">
                         <!-- Sede Córdoba -->
-                        <div class="glass-panel p-4 rounded-3xl flex flex-col sm:flex-row items-center sm:items-start gap-4">
-                            <img src="cordoba.jpg" alt="Sucursal Córdoba Capital" class="w-full sm:w-28 h-48 sm:h-28 object-cover rounded-2xl">
+                        <div class="glass-panel relative hover:z-30 focus-within:z-30 p-4 rounded-3xl flex flex-col sm:flex-row items-center sm:items-start gap-4">
+                            <img src="cordoba.jpg" alt="Sucursal Córdoba Capital" tabindex="0" class="peer w-full sm:w-28 h-48 sm:h-28 object-cover rounded-2xl sm:cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
+                            <!-- Foto ampliada al pasar el mouse (solo desde tablet/desktop) -->
+                            <div class="branch-zoom hidden sm:block absolute left-0 top-1/2 w-full max-w-sm z-30 rounded-3xl overflow-hidden border border-white/15 bg-brand-900 shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+                                <img src="cordoba.jpg" alt="" class="w-full h-72 object-cover">
+                                <div class="absolute inset-x-0 bottom-0 px-5 pb-5 pt-20 bg-gradient-to-t from-brand-900 via-brand-900/85 to-transparent flex items-end justify-between gap-4">
+                                    <div>
+                                        <p class="font-bold text-lg text-white leading-tight">Córdoba Capital</p>
+                                        <p class="text-sm text-gray-300 flex items-center gap-1 mt-1"><i data-lucide="map-pin" class="text-brand-accent w-4 h-4"></i> Bv Chacabuco 88</p>
+                                    </div>
+                                    <a href="http://wa.link/vvnaf4" target="_blank" class="shrink-0 bg-[#25D366] text-white px-4 py-2.5 rounded-full font-bold text-sm flex items-center gap-2 hover:scale-105 transition-transform"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp</a>
+                                </div>
+                            </div>
                             <div class="flex-1 w-full py-1">
                                 <h4 class="font-bold text-lg text-white flex items-center gap-2">
                                     <i data-lucide="map-pin" class="text-brand-accent w-5 h-5"></i> Córdoba Capital
@@ -401,8 +476,19 @@
                         </div>
 
                         <!-- Sede Rio Ceballos -->
-                        <div class="glass-panel p-4 rounded-3xl flex flex-col sm:flex-row items-center sm:items-start gap-4">
-                            <img src="rioceballos.jpg" alt="Sucursal Rio Ceballos" class="w-full sm:w-28 h-48 sm:h-28 object-cover rounded-2xl">
+                        <div class="glass-panel relative hover:z-30 focus-within:z-30 p-4 rounded-3xl flex flex-col sm:flex-row items-center sm:items-start gap-4">
+                            <img src="rioceballos.jpg" alt="Sucursal Rio Ceballos" tabindex="0" class="peer w-full sm:w-28 h-48 sm:h-28 object-cover rounded-2xl sm:cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
+                            <!-- Foto ampliada al pasar el mouse (solo desde tablet/desktop) -->
+                            <div class="branch-zoom hidden sm:block absolute left-0 top-1/2 w-full max-w-sm z-30 rounded-3xl overflow-hidden border border-white/15 bg-brand-900 shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+                                <img src="rioceballos.jpg" alt="" class="w-full h-72 object-cover">
+                                <div class="absolute inset-x-0 bottom-0 px-5 pb-5 pt-20 bg-gradient-to-t from-brand-900 via-brand-900/85 to-transparent flex items-end justify-between gap-4">
+                                    <div>
+                                        <p class="font-bold text-lg text-white leading-tight">Rio Ceballos</p>
+                                        <p class="text-sm text-gray-300 flex items-center gap-1 mt-1"><i data-lucide="map-pin" class="text-brand-accent w-4 h-4"></i> 3 de febrero 17</p>
+                                    </div>
+                                    <a href="https://wa.link/nr3sc8" target="_blank" class="shrink-0 bg-[#25D366] text-white px-4 py-2.5 rounded-full font-bold text-sm flex items-center gap-2 hover:scale-105 transition-transform"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp</a>
+                                </div>
+                            </div>
                             <div class="flex-1 w-full py-1">
                                 <h4 class="font-bold text-lg text-white flex items-center gap-2">
                                     <i data-lucide="map-pin" class="text-brand-accent w-5 h-5"></i> Rio Ceballos
@@ -416,8 +502,19 @@
                         </div>
 
                         <!-- Sede Carlos Paz -->
-                        <div class="glass-panel p-4 rounded-3xl flex flex-col sm:flex-row items-center sm:items-start gap-4">
-                            <img src="carlospaz.jpg" alt="Sucursal Villa Carlos Paz" class="w-full sm:w-28 h-48 sm:h-28 object-cover rounded-2xl">
+                        <div class="glass-panel relative hover:z-30 focus-within:z-30 p-4 rounded-3xl flex flex-col sm:flex-row items-center sm:items-start gap-4">
+                            <img src="carlospaz.jpg" alt="Sucursal Villa Carlos Paz" tabindex="0" class="peer w-full sm:w-28 h-48 sm:h-28 object-cover rounded-2xl sm:cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
+                            <!-- Foto ampliada al pasar el mouse (solo desde tablet/desktop) -->
+                            <div class="branch-zoom hidden sm:block absolute left-0 top-1/2 w-full max-w-sm z-30 rounded-3xl overflow-hidden border border-white/15 bg-brand-900 shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+                                <img src="carlospaz.jpg" alt="" class="w-full h-72 object-cover">
+                                <div class="absolute inset-x-0 bottom-0 px-5 pb-5 pt-20 bg-gradient-to-t from-brand-900 via-brand-900/85 to-transparent flex items-end justify-between gap-4">
+                                    <div>
+                                        <p class="font-bold text-lg text-white leading-tight">Villa Carlos Paz</p>
+                                        <p class="text-sm text-gray-300 flex items-center gap-1 mt-1"><i data-lucide="map-pin" class="text-brand-accent w-4 h-4"></i> Brasil 190</p>
+                                    </div>
+                                    <a href="https://wa.link/e3fgy8" target="_blank" class="shrink-0 bg-[#25D366] text-white px-4 py-2.5 rounded-full font-bold text-sm flex items-center gap-2 hover:scale-105 transition-transform"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp</a>
+                                </div>
+                            </div>
                             <div class="flex-1 w-full py-1">
                                 <h4 class="font-bold text-lg text-white flex items-center gap-2">
                                     <i data-lucide="map-pin" class="text-brand-accent w-5 h-5"></i> Villa Carlos Paz
@@ -439,6 +536,32 @@
                         <p class="text-gray-400 mb-8">Déjanos tu mensaje y te responderemos a la brevedad vía WhatsApp.</p>
                         
                         <form id="contact-form" onsubmit="sendToWhatsApp(event)" class="space-y-6">
+                            <fieldset>
+                                <legend class="block text-sm font-medium text-gray-300 mb-2">¿A qué sucursal querés escribir?</legend>
+                                <div class="grid sm:grid-cols-3 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="form_branch" value="cordoba" checked class="peer sr-only">
+                                        <span class="block h-full bg-brand-900/50 border border-white/10 rounded-2xl px-5 py-4 transition-colors hover:border-white/30 peer-checked:border-brand-accent peer-checked:bg-brand-accent/10 peer-checked:ring-1 peer-checked:ring-brand-accent peer-focus-visible:ring-2 peer-focus-visible:ring-brand-accent">
+                                            <span class="block font-semibold text-white">Córdoba Capital</span>
+                                            <span class="block text-sm text-gray-400">Bv Chacabuco 88</span>
+                                        </span>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="form_branch" value="rioceballos" class="peer sr-only">
+                                        <span class="block h-full bg-brand-900/50 border border-white/10 rounded-2xl px-5 py-4 transition-colors hover:border-white/30 peer-checked:border-brand-accent peer-checked:bg-brand-accent/10 peer-checked:ring-1 peer-checked:ring-brand-accent peer-focus-visible:ring-2 peer-focus-visible:ring-brand-accent">
+                                            <span class="block font-semibold text-white">Rio Ceballos</span>
+                                            <span class="block text-sm text-gray-400">3 de febrero 17</span>
+                                        </span>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="form_branch" value="carlospaz" class="peer sr-only">
+                                        <span class="block h-full bg-brand-900/50 border border-white/10 rounded-2xl px-5 py-4 transition-colors hover:border-white/30 peer-checked:border-brand-accent peer-checked:bg-brand-accent/10 peer-checked:ring-1 peer-checked:ring-brand-accent peer-focus-visible:ring-2 peer-focus-visible:ring-brand-accent">
+                                            <span class="block font-semibold text-white">Villa Carlos Paz</span>
+                                            <span class="block text-sm text-gray-400">Brasil 190</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </fieldset>
                             <div class="grid md:grid-cols-2 gap-6">
                                 <div>
                                     <label class="block text-sm font-medium text-gray-300 mb-2">Nombre completo</label>
@@ -603,14 +726,23 @@
         // Lógica Formularios a WhatsApp
         const MAIN_WHATSAPP = "5493513528089";
 
+        // WhatsApp de cada sucursal (el formulario de contacto escribe a la elegida)
+        const BRANCHES = {
+            cordoba:     { name: "Córdoba Capital",  whatsapp: "5493513528089" },
+            rioceballos: { name: "Rio Ceballos",     whatsapp: "5493513414994" },
+            carlospaz:   { name: "Villa Carlos Paz", whatsapp: "5493512521215" }
+        };
+
         function sendToWhatsApp(e) {
             e.preventDefault();
             const name = document.getElementById('form_name').value;
             const service = document.getElementById('form_service').value;
             const message = document.getElementById('form_message').value;
-            
-            const text = `Hola Ortopedia Galeno! 👋%0A%0ASoy *${name}*.%0A*Motivo:* ${service}%0A*Mensaje:* ${message}`;
-            const url = `https://wa.me/${MAIN_WHATSAPP}?text=${text}`;
+            const branchKey = document.querySelector('input[name="form_branch"]:checked').value;
+            const branch = BRANCHES[branchKey];
+
+            const text = `Hola Ortopedia Galeno! 👋\n\nSoy *${name}*.\n*Sucursal:* ${branch.name}\n*Motivo:* ${service}\n*Mensaje:* ${message}`;
+            const url = `https://wa.me/${branch.whatsapp}?text=${encodeURIComponent(text)}`;
             window.open(url, '_blank');
         }
 
