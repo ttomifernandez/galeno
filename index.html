@@ -758,6 +758,54 @@
             closeModal();
         }
 
+        // Desplazamiento suave y parejo para los enlaces internos (menú y botones)
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let scrollAnim = null;
+
+        function smoothScrollTo(target) {
+            const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+            const start = window.scrollY;
+            const maxY = document.documentElement.scrollHeight - window.innerHeight;
+            const end = Math.max(0, Math.min(target.getBoundingClientRect().top + start - offset, maxY));
+            const distance = end - start;
+            const root = document.documentElement;
+
+            cancelAnimationFrame(scrollAnim);
+            root.style.scrollBehavior = 'auto';
+            if (reduceMotion.matches || Math.abs(distance) < 2) {
+                window.scrollTo(0, end);
+                root.style.scrollBehavior = '';
+                return;
+            }
+
+            const duration = Math.max(700, Math.min(Math.abs(distance) * 0.45, 1400));
+            const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            const t0 = performance.now();
+            const stop = () => { cancelAnimationFrame(scrollAnim); root.style.scrollBehavior = ''; };
+            // Si la persona mueve la rueda o toca la pantalla, se corta la animación
+            window.addEventListener('wheel', stop, { once: true, passive: true });
+            window.addEventListener('touchstart', stop, { once: true, passive: true });
+
+            const step = now => {
+                const t = Math.min((now - t0) / duration, 1);
+                window.scrollTo(0, start + distance * ease(t));
+                if (t < 1) scrollAnim = requestAnimationFrame(step);
+                else root.style.scrollBehavior = '';
+            };
+            scrollAnim = requestAnimationFrame(step);
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', e => {
+                const id = link.getAttribute('href').slice(1);
+                const target = id ? document.getElementById(id) : document.body;
+                if (!target) return;
+                e.preventDefault();
+                smoothScrollTo(target);
+                history.pushState(null, '', id ? '#' + id : location.pathname);
+            });
+        });
+
         // Lógica Modal
         const modal = document.getElementById('modal');
         const modalContent = document.getElementById('modal-content');
